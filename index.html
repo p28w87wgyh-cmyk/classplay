@@ -294,12 +294,61 @@ header.top .out{border:0;background:none;color:#6b7280;cursor:pointer;font:600 1
 .setrow h3{margin:0 0 8px}
 .setrow input[type=text],.setrow select{padding:9px;border:1px solid #d1d5db;border-radius:8px;font:inherit;min-width:220px}
 @media(max-width:640px){.gs{grid-template-columns:1fr}.ladder{display:none}.cc,.cn{width:34px;height:34px}.cwg{grid-template-columns:repeat(var(--n),34px)!important}}
+/* ===== v3 ===== */
+body{background:var(--pagebg,#f2f6fb)}
+.hero{background:linear-gradient(135deg,var(--ui,#1e88e5),var(--ui2,#7e57c2))}
+.hero .btn{color:var(--ui,#1e88e5)}
+header.top .logo,.stat b,.tdisp{color:var(--ui,#1e88e5)}
+.chip.on{background:var(--ui,#1e88e5);border-color:var(--ui,#1e88e5)}
+.tcard:hover{border-color:var(--ui,#1e88e5)}
+.tcard,.acard,.stat,.tool,.setrow,.opts,.empty,.hero{border-radius:var(--rad,14px)}
+body.compact .acard,body.compact .tcard,body.compact .stat{padding:9px}
+body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px}
+.themes{flex-wrap:wrap}
+.menubtn{border:0;background:var(--ui,#1e88e5);color:#fff;border-radius:10px;font-size:18px;padding:6px 12px;cursor:pointer}
+#drawer{position:fixed;inset:0;background:#0007;z-index:500}
+#drawer aside{width:290px;max-width:85vw;height:100%;overflow-y:auto;background:#fff;padding:14px;box-shadow:4px 0 24px #0004;animation:dr .2s}
+@keyframes dr{from{transform:translateX(-100%)}}
+.dhead{display:flex;justify-content:space-between;align-items:center;font-size:20px}
+#drawer h5{margin:16px 0 4px;color:#9ca3af;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+#drawer aside a,#drawer aside button:not(.x){display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:600 14px inherit;font-family:inherit;color:inherit;text-decoration:none;cursor:pointer}
+#drawer aside a:hover,#drawer aside button:hover{background:#eef2f7}
+.pals{display:flex;flex-wrap:wrap;gap:8px}
+.pal{border:0;border-radius:10px;padding:14px 16px;color:#fff;font-weight:700;cursor:pointer;text-shadow:0 1px 3px #0008}
+.lookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:14px 0}
+.lookgrid label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+.lookgrid label.ck{flex-direction:row;align-items:center}
+.lookgrid input[type=color]{width:100%;height:40px;border:0;background:none;cursor:pointer}
+.lookgrid select{padding:8px;border-radius:8px;border:1px solid #d1d5db;font:inherit}
+.abc{display:flex;flex-wrap:wrap;gap:5px}
+.abc button{width:38px;height:38px;border:0;border-radius:8px;background:var(--ui,#1e88e5);color:#fff;font-weight:800;cursor:pointer}
+.plist{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.plist button{text-align:left;border:0;background:#eef2f7;border-radius:8px;padding:8px;cursor:pointer;font:inherit;color:inherit}
+body.dark{background:#0f172a;color:#e5e7eb}
+body.dark :is(header.top,#drawer aside,.tcard,.acard,.stat,.tool,.setrow,.rt,.rtab,.opts,.empty,.chip:not(.on),.btn.ghost,.pool,.gb,.cwc li,.wl li,.resbox,.teams,.mc .fr,.fc .a1,.mt button:not(.done),.lif button,.ladder div:not(.cur):not(.dn),.ujans,.bx.open){background:#1e293b;color:#e5e7eb;border-color:#334155}
+body.dark :is(input,select,textarea,.rt th,.rtab th,.plist button,.who,.tag,header.top nav a.act){background:#334155;color:#e5e7eb;border-color:#475569}
+body.dark :is(header.top nav a,#drawer aside){color:#e5e7eb}
+body.dark .stagewrap{background:#0f172a}
+body.dark #drawer aside a:hover,body.dark #drawer aside button:hover{background:#334155}
+body.dark .paper{color:#111}
+[data-theme=gold]{--a:#c99700;--b:#fff8e1;--c:#7a5c00}
+[data-theme=slate]{--a:#546e7a;--b:#eceff1;--c:#263238}
+[data-theme=teal]{--a:#00897b;--b:#e0f2f1;--c:#004d40}
+[data-theme=sky]{--a:#039be5;--b:#e1f5fe;--c:#01579b}
+[data-theme=coral]{--a:#ff7043;--b:#fbe9e7;--c:#bf360c}
+[data-theme=berry]{--a:#8e24aa;--b:#f3e5f5;--c:#4a148c}
+[data-theme=lime]{--a:#7cb342;--b:#f1f8e9;--c:#33691e}
+[data-theme=ruby]{--a:#e53935;--b:#ffebee;--c:#b71c1c}
+[data-theme=coffee]{--a:#795548;--b:#efebe9;--c:#3e2723}
+body.dark [data-theme]{--b:#1e293b}
+header.top nav{scrollbar-width:none;min-width:0}
+header.top nav::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#/">Class<span>Play</span></a>
-  <nav><a href="#/">🏠 Home</a><a href="#/new">＋ Create</a><a href="#/library">📚 Library</a><a href="#/classes">👥 Classes</a><a href="#/results">📊 Results</a><a href="#/tools">🛠 Tools</a><a href="#/settings">⚙️ Settings</a></nav>
+  <button class="menubtn" onclick="toggleMenu()" title="Menu">☰</button><a class="logo" href="#/">Class<span>Play</span></a>
+  <nav><a href="#/">🏠 Home</a><a href="#/new">＋ Create</a><a href="#/library">📚 Library</a><a href="#/classes">👥 Classes</a><a href="#/results">📊 Results</a><a href="#/tools">🛠 Tools</a><a href="#/english">🇬🇧 English</a><a href="#/settings">⚙️ Settings</a></nav>
   <span class="who" id="who"></span><button class="out" onclick="logout()">🔒 Log out</button>
 </header>
 <main id="app"></main>
@@ -391,6 +440,8 @@ function route(){
   if(p==='results')return resultsView();
   if(p==='tools')return toolsView();
   if(p==='settings')return settingsView();
+  if(p==='english')return englishView();
+  if(p==='owner')return ownerView();
   if(p==='edit'&&getA(x))return editorView(getA(x));
   if(p==='play'&&getA(x))return playView(getA(x));
   if(p==='print'&&getA(x))return printView(getA(x));
@@ -433,7 +484,7 @@ function editorView(a){
     <label class="ck"><input type="checkbox" id="o_sound" ${a.opts.sound?'checked':''}> Sound effects</label>
     <label class="ck"><input type="checkbox" id="o_tts" ${a.opts.tts?'checked':''}> 🔊 Read aloud (English)</label>
     <label>🔠 Text size<select id="o_font">${[['s','Small'],['m','Normal'],['l','Large'],['xl','Extra large (projector)']].map(([v,n])=>`<option value="${v}" ${(a.opts.font||'m')===v?'selected':''}>${n}</option>`).join('')}</select></label>
-    <label>🎨 Theme<span class="themes">${['ocean','candy','forest','sunset','night'].map(k=>`<button data-theme="${k}" class="${a.opts.theme===k?'on':''}" style="background:${{ocean:'#1e88e5',candy:'#ec407a',forest:'#43a047',sunset:'#fb8c00',night:'#7e57c2'}[k]}"></button>`).join('')}</span></label>
+    <label>🎨 Theme<span class="themes">${themeBtns(a.opts.theme)}</span></label>
    </div></div>`;
   let st;const upd=()=>{a.updated=Date.now();clearTimeout(st);st=setTimeout(save,200)};
   $('#title').oninput=e=>{a.title=e.target.value;upd()};
@@ -778,9 +829,10 @@ const PACKS=[
 const packAct=i=>{const p=PACKS[i];return{id:uid(),title:p.t,type:p.y,rows:clone(p.r),opts:DEF()}};
 function libraryView(){
   let lv='';
-  app.innerHTML=`<div class="wrap"><h2 class="sec">📚 Ready-made activity library</h2><p class="help">Play them straight away, or add them to your activities to edit them.</p><div class="chips" id="lvl">${['','A1','A2','B1'].map(l=>`<button class="chip ${l===''?'on':''}" data-l="${l}">${l||'All levels'}</button>`).join('')}</div><div class="filters" style="margin-top:12px"><input id="lq" placeholder="🔍 Search…"><select id="lty"><option value="">All games</option>${Object.entries(T).map(([k,v])=>`<option value="${k}">${v.i} ${v.n}</option>`).join('')}</select></div><div id="lib" class="grid"></div></div>`;
+  app.innerHTML=`<div class="wrap"><h2 class="sec">📚 Ready-made activity library</h2><p class="help">Play them straight away, or add them to your activities to edit them.</p><div class="chips" id="lvl">${['','A1','A2','B1','B2'].map(l=>`<button class="chip ${l===''?'on':''}" data-l="${l}">${l||'All levels'}</button>`).join('')}</div><div class="filters" style="margin-top:12px"><input id="lq" placeholder="🔍 Search…"><button class="btn" id="lrnd">🎲 Surprise me</button><select id="lty"><option value="">All games</option>${Object.entries(T).map(([k,v])=>`<option value="${k}">${v.i} ${v.n}</option>`).join('')}</select></div><div id="lib" class="grid"></div></div>`;
   const rd=()=>{const q=norm($('#lq').value),ty=$('#lty').value;
     $('#lib').innerHTML=PACKS.map((p,i)=>({p,i})).filter(({p})=>(!lv||p.l===lv)&&(!ty||p.y===ty)&&(!q||norm(p.t).includes(q))).map(({p,i})=>`<div class="acard"><div class="top"><div class="cthumb">${T[p.y].i}</div><div><div class="t">${esc(p.t)}</div><div class="m">${T[p.y].n} · ${p.r.length} items</div></div></div><div><span class="lvl">${p.l}</span></div><div class="row"><button class="btn sm" data-play="${i}">▶ Play</button><button class="btn ghost sm" data-add="${i}">＋ Add to my activities</button></div></div>`).join('')||'<div class="empty">No results.</div>'};
+  $('#lrnd').onclick=()=>{cleanup();playView(packAct(Math.random()*PACKS.length|0),true)};
   rd();$('#lq').oninput=rd;$('#lty').oninput=rd;
   $('#lvl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lv=b.dataset.l;$$('#lvl .chip').forEach(c=>c.classList.toggle('on',c===b));rd()};
   app.onclick=e=>{const p=e.target.closest('[data-play]');if(p){cleanup();return playView(packAct(+p.dataset.play),true)}
@@ -846,13 +898,13 @@ function toolsView(){
 function settingsView(){
   const voices=()=>('speechSynthesis' in window?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[]);
   app.innerHTML=`<div class="wrap"><h2 class="sec">⚙️ Settings</h2>
-  <div class="setrow"><h3>👋 Your first name</h3><input type="text" id="s_t" value="${esc(SET.teacher)}" placeholder="Shown on the home page"></div>
-  <div class="setrow"><h3>🎨 Default theme for new activities</h3><div class="themes" id="s_th">${['ocean','candy','forest','sunset','night'].map(k=>`<button data-theme="${k}" class="${SET.theme===k?'on':''}" style="background:${{ocean:'#1e88e5',candy:'#ec407a',forest:'#43a047',sunset:'#fb8c00',night:'#7e57c2'}[k]}"></button>`).join('')}</div></div>
+  ${lookPanel()}<div class="setrow"><h3>👋 Your first name</h3><input type="text" id="s_t" value="${esc(SET.teacher)}" placeholder="Shown on the home page"></div>
+  <div class="setrow"><h3>🎨 Default theme for new activities</h3><div class="themes" id="s_th">${themeBtns(SET.theme)}</div></div>
   <div class="setrow"><h3>🔊 English voice</h3><label class="ck" style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" id="s_tts" ${SET.tts?'checked':''}> Read aloud by default in new activities</label><select id="s_v"></select> <button class="btn ghost sm" id="s_test">▶ Test</button><p class="help">Available voices depend on your browser and device.</p></div>
   <div class="setrow"><h3>💾 Backup</h3><p class="help">Your data is stored in this browser. Make a backup to keep it or move it to another computer.</p><div class="tools"><button class="btn" id="s_bk">⬇ Back up everything</button><label class="btn ghost">⬆ Restore<input type="file" id="s_rs" accept=".json" hidden></label><button class="btn danger" id="s_rm">🗑 Clear all</button></div></div>
-  <div class="setrow"><h3>🔒 Session</h3><button class="btn ghost" id="s_out">Log out</button></div>${CUSER&&CUSER.role==='owner'?ownerPanel():''}</div>`;
+  <div class="setrow"><h3>🔒 Session</h3><button class="btn ghost" id="s_out">Log out</button></div></div>`;
   const fillV=()=>{$('#s_v').innerHTML='<option value="">Default voice (English)</option>'+voices().map(v=>`<option ${v.name===SET.voice?'selected':''} value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join('')};
-  fillV();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillV;
+  bindLook();fillV();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillV;
   $('#s_t').oninput=e=>{SET.teacher=e.target.value;saveS()};
   $('#s_th').onclick=e=>{const b=e.target.closest('[data-theme]');if(!b)return;SET.theme=b.dataset.theme;saveS();$$('#s_th button').forEach(x=>x.classList.toggle('on',x===b))};
   $('#s_tts').onchange=e=>{SET.tts=e.target.checked;saveS()};
@@ -984,6 +1036,188 @@ function crossHtml(cw,sol){
   return h+'</table>';
 }
 
+/* ============ v3: themes and appearance ============ */
+const THEMES={ocean:'#1e88e5',candy:'#ec407a',forest:'#43a047',sunset:'#fb8c00',night:'#7e57c2',ruby:'#e53935',teal:'#00897b',gold:'#c99700',sky:'#039be5',lime:'#7cb342',berry:'#8e24aa',slate:'#546e7a',coffee:'#795548',coral:'#ff7043'};
+const themeBtns=cur=>Object.entries(THEMES).map(([k,c])=>`<button data-theme="${k}" title="${k}" class="${cur===k?'on':''}" style="background:${c}"></button>`).join('');
+const PALETTES={'Classic blue':['#1e88e5','#7e57c2'],'Pink candy':['#ec407a','#ffa726'],'Forest':['#2e7d32','#9ccc65'],'Sunset':['#f4511e','#fdd835'],'Galaxy':['#512da8','#c2185b'],'Ocean':['#00838f','#42a5f5'],'Royal':['#283593','#c99700'],'Cherry':['#c62828','#ff8a80'],'Mint':['#00897b','#80cbc4'],'Black & white':['#212121','#757575']};
+const BGS={'Light grey':'#f2f6fb','White':'#ffffff','Cream':'#fdf8ee','Mint':'#eefaf4','Lavender':'#f4f0fc','Rose':'#fff0f4','Sky':'#eaf6ff','Dots':'radial-gradient(#cbd5e1 1.2px,#f8fafc 1.2px) 0 0/22px 22px','Lines':'repeating-linear-gradient(#f8fafc 0 30px,#dbeafe 30px 31px)'};
+const FONTS={'Modern':'"Segoe UI",system-ui,Arial,sans-serif','Round':'"Trebuchet MS","Segoe UI",sans-serif','School':'"Comic Sans MS","Comic Neue",cursive','Book':'Georgia,"Times New Roman",serif','Big & clear':'Verdana,Geneva,sans-serif'};
+const LOOK_DEF={accent:'#1e88e5',accent2:'#7e57c2',bg:'Light grey',font:'Modern',radius:14,dark:false,compact:false};
+const look=()=>({...LOOK_DEF,...(SET.look||{})});
+function applyLook(){
+  const L=look(),r=document.documentElement.style,b=document.body;
+  r.setProperty('--a',L.accent);r.setProperty('--ui',L.accent);r.setProperty('--ui2',L.accent2);r.setProperty('--rad',L.radius+'px');
+  r.setProperty('--pagebg',BGS[L.bg]||BGS['Light grey']);
+  b.style.fontFamily=FONTS[L.font]||FONTS.Modern;
+  b.classList.toggle('dark',!!L.dark);b.classList.toggle('compact',!!L.compact);
+}
+function setLook(p){SET.look={...look(),...p};saveS();applyLook()}
+function lookPanel(){
+  const L=look(),opts=(o,c)=>Object.keys(o).map(k=>`<option ${k===c?'selected':''}>${k}</option>`).join('');
+  return `<div class="setrow" id="lookp"><h3>🎨 Appearance</h3>
+  <p class="help">Colour palettes</p><div class="pals">${Object.entries(PALETTES).map(([n,[x,y]])=>`<button class="pal" data-pal="${n}" style="background:linear-gradient(135deg,${x},${y})">${n}</button>`).join('')}</div>
+  <div class="lookgrid">
+  <label>Main colour<input type="color" id="lk_accent" value="${L.accent}"></label>
+  <label>Second colour<input type="color" id="lk_accent2" value="${L.accent2}"></label>
+  <label>Background<select id="lk_bg">${opts(BGS,L.bg)}</select></label>
+  <label>Font<select id="lk_font">${opts(FONTS,L.font)}</select></label>
+  <label>Rounded corners<input type="range" id="lk_radius" min="0" max="28" value="${L.radius}"></label>
+  <label class="ck"><input type="checkbox" id="lk_dark" ${L.dark?'checked':''}> 🌙 Dark mode</label>
+  <label class="ck"><input type="checkbox" id="lk_compact" ${L.compact?'checked':''}> Compact cards</label>
+  </div><div class="tools"><button class="btn ghost" id="lk_reset">↺ Reset appearance</button></div></div>`;
+}
+function bindLook(){
+  ['accent','accent2','bg','font','radius'].forEach(k=>{const e=$('#lk_'+k);if(e)e.oninput=()=>setLook({[k]:e.value})});
+  ['dark','compact'].forEach(k=>{const e=$('#lk_'+k);if(e)e.onchange=()=>setLook({[k]:e.checked})});
+  $$('#lookp [data-pal]').forEach(b=>b.onclick=()=>{const [x,y]=PALETTES[b.dataset.pal];setLook({accent:x,accent2:y});$('#lk_accent').value=x;$('#lk_accent2').value=y});
+  $('#lk_reset').onclick=()=>{SET.look={};saveS();applyLook();settingsView()};
+}
+
+/* ============ v3: side menu ============ */
+function toggleMenu(){
+  const old=$('#drawer');if(old){old.remove();return}
+  const d=document.createElement('div');d.id='drawer';
+  const link=(h,t)=>`<a href="${h}">${t}</a>`;
+  d.innerHTML=`<aside><div class="dhead"><b>☰ Menu</b><button class="x" id="dclose">✕</button></div>
+  <h5>Main</h5>${link('#/','🏠 Home')}${link('#/new','＋ Create an activity')}${link('#/library','📚 Library ('+PACKS.length+' ready-made)')}
+  <h5>Teaching</h5>${link('#/classes','👥 My classes')}${link('#/results','📊 Results')}${link('#/tools','🛠 Classroom tools')}${link('#/english','🇬🇧 English corner')}
+  <h5>Games</h5>${Object.entries(T).map(([k,v])=>`<button data-new="${k}">${v.i} ${v.n}</button>`).join('')}
+  <h5>Account</h5>${link('#/settings','⚙️ Settings & colours')}${CUSER&&CUSER.role==='owner'?link('#/owner','👑 Owner panel'):''}<button id="ddark">🌙 Dark mode on / off</button><button id="dout">🔒 Log out</button></aside>`;
+  document.body.appendChild(d);
+  d.onclick=e=>{const n=e.target.closest('[data-new]');
+    if(e.target===d||e.target.closest('a')||e.target.id==='dclose')d.remove();
+    if(n){d.remove();createAct(n.dataset.new)}
+    if(e.target.id==='ddark')setLook({dark:!look().dark});
+    if(e.target.id==='dout')logout()};
+}
+
+/* ============ v3: sign-in log (stored on this device) ============ */
+const getLog=()=>{try{return JSON.parse(localStorage.getItem('classplay_logins')||'[]')}catch(e){return[]}};
+const setLog=l=>{try{localStorage.setItem('classplay_logins',JSON.stringify(l.slice(0,500)))}catch(e){}};
+function browserName(){const u=navigator.userAgent;const b=/OPR|Opera/.test(u)?'Opera':/Edg/.test(u)?'Edge':/Firefox/.test(u)?'Firefox':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Browser';const o=/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'other';return b+' · '+o}
+/* ---- Online sign-in log (Supabase). Fill in the two values below. ----
+   url: your Project URL, e.g. https://abcd.supabase.co
+   key: the PUBLISHABLE (anon) key only. Never put the secret / service_role key here. */
+const SB={url:'',key:''};
+const sbReady=()=>!!(SB.url&&SB.key);
+const sbFetch=(path,body,extra)=>fetch(SB.url.replace(/\/+$/,'').replace(/\/rest\/v1$/,'')+'/rest/v1/'+path,{method:'POST',keepalive:true,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',...extra},body:JSON.stringify(body)});
+function logEvent(user,ok){
+  const e={id:user?user.id:'unknown',name:user?user.name:'—',role:user?user.role:'—',ok,at:Date.now(),dev:browserName()};
+  setLog([e,...getLog()]);
+  if(sbReady())try{sbFetch('logins',{user_id:e.id,name:e.name,role:e.role,ok:e.ok,device:e.dev},{Prefer:'return=minimal'}).catch(()=>{})}catch(err){}
+}
+function onlinePanel(){
+  if(!sbReady())return '<div class="setrow"><h3>🌍 Online sign-ins (all devices)</h3><p class="help">Not connected yet. Add your Supabase Project URL and publishable key in the file (search for <b>const SB=</b>).</p></div>';
+  let p='';try{p=localStorage.getItem('classplay_ownerpw')||''}catch(e){}
+  return `<div class="setrow"><h3>🌍 Online sign-ins (all devices)</h3><p class="help">Type the owner password you chose in Supabase. It stays on this device.</p><div class="filters"><input type="password" id="opw" value="${esc(p)}" placeholder="Owner password" autocomplete="off"><button class="btn" id="oload">↻ Load</button></div><div id="otab"></div></div>`;
+}
+function bindOnline(){
+  const b=$('#oload');if(!b)return;
+  const load=async()=>{
+    const pass=$('#opw').value,out=$('#otab');if(!pass){out.innerHTML='<div class="empty">Enter your owner password.</div>';return}
+    out.innerHTML='<div class="empty">Loading…</div>';
+    try{
+      const r=await sbFetch('rpc/get_logins',{pass});if(!r.ok)throw new Error('HTTP '+r.status);
+      const L=await r.json();try{localStorage.setItem('classplay_ownerpw',pass)}catch(e){}
+      out.innerHTML=L.length?`<table class="rtab"><thead><tr><th>Identifier</th><th>Name</th><th>Role</th><th>Date</th><th>Time</th><th>Device</th><th>Status</th></tr></thead><tbody>${L.map(l=>{const t=new Date(l.created_at);return`<tr><td><b>${esc(l.user_id)}</b></td><td>${esc(l.name)}</td><td>${esc(l.role)}</td><td>${t.toLocaleDateString('en-GB')}</td><td>${t.toLocaleTimeString('en-GB')}</td><td>${esc(l.device)}</td><td><span class="pill ${l.ok?'p-hi':'p-lo'}">${l.ok?'Signed in':'Wrong key'}</span></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">No entries yet, or wrong password.</div>';
+    }catch(err){out.innerHTML=`<div class="empty">Could not load (${esc(err.message)}). Check the URL, the key and the SQL setup.</div>`}
+  };
+  b.onclick=load;if($('#opw').value)load();
+}
+
+/* ============ v3: owner page ============ */
+function ownerView(){
+  if(!CUSER||CUSER.role!=='owner')return homeView();
+  const log=getLog(),good=log.filter(l=>l.ok),day=new Date().toDateString();
+  const d=t=>new Date(t).toLocaleDateString('en-GB'),h=t=>new Date(t).toLocaleTimeString('en-GB');
+  app.innerHTML=`<div class="wrap"><h2 class="sec">👑 Owner panel</h2>
+  <div class="stats"><div class="stat"><b>${good.length}</b>sign-ins</div><div class="stat"><b>${good.filter(l=>new Date(l.at).toDateString()===day).length}</b>today</div><div class="stat"><b>${new Set(good.map(l=>l.id)).size}</b>different users</div><div class="stat"><b>${log.length-good.length}</b>failed attempts</div></div>
+  <div class="setrow"><h3>🕒 Sign-in log</h3><p class="help">Sign-ins made <b>in this browser, on this device</b>.</p><div class="filters"><select id="lf"><option value="">Everyone</option>${USERS.map(u=>`<option value="${u.id}">${u.name}</option>`).join('')}<option value="unknown">Failed attempts</option></select><button class="btn ghost sm" id="lcsv">⬇ Export CSV</button><button class="btn ghost sm" id="lclr">🗑 Clear log</button></div><div id="ltab"></div></div>
+  ${onlinePanel()}${ownerPanel()}</div>`;
+  const cur=()=>{const f=$('#lf').value;return getLog().filter(l=>!f||l.id===f)};
+  const rd=()=>{const L=cur();$('#ltab').innerHTML=L.length?`<table class="rtab"><thead><tr><th>Identifier</th><th>Name</th><th>Role</th><th>Date</th><th>Time</th><th>Device</th><th>Status</th></tr></thead><tbody>${L.map(l=>`<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.name)}</td><td>${esc(l.role)}</td><td>${d(l.at)}</td><td>${h(l.at)}</td><td>${esc(l.dev)}</td><td><span class="pill ${l.ok?'p-hi':'p-lo'}">${l.ok?'Signed in':'Wrong key'}</span></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nothing yet.</div>'};
+  rd();$('#lf').onchange=rd;bindOnline();
+  $('#lcsv').onclick=()=>download('sign-ins.csv','﻿'+['Identifier;Name;Role;Date;Time;Device;Status',...cur().map(l=>[l.id,l.name,l.role,d(l.at),h(l.at),l.dev,l.ok?'Signed in':'Wrong key'].join(';'))].join('\r\n'),'text/csv');
+  $('#lclr').onclick=()=>{if(confirm('Clear the sign-in log?')){setLog([]);ownerView()}};
+  app.onclick=e=>{
+    const x=e.target.closest('[data-exp]');
+    if(x){const id=x.dataset.exp,g=k=>{try{return JSON.parse(localStorage.getItem('cp_'+id+'_'+k)||'null')}catch(err){return null}};download('classplay-'+id+'-backup.json',JSON.stringify({db:g('classplay')||[],CLS:g('classplay_cls')||[],RES:g('classplay_res')||[],SET:g('classplay_set')||{}}));return}
+    const w=e.target.closest('[data-wipe]');
+    if(w&&confirm('Reset the profile "'+w.dataset.wipe+'"? All its activities, classes and results will be deleted.')){['classplay','classplay_cls','classplay_res','classplay_set','classplay_seeded'].forEach(k=>{try{localStorage.removeItem('cp_'+w.dataset.wipe+'_'+k)}catch(err){}});if(w.dataset.wipe===UID)location.reload();else{toast('Profile reset');ownerView()}}};
+}
+
+/* ============ v3: English corner ============ */
+const VERBS='be,was / were,been|become,became,become|begin,began,begun|break,broke,broken|bring,brought,brought|build,built,built|buy,bought,bought|catch,caught,caught|choose,chose,chosen|come,came,come|cost,cost,cost|cut,cut,cut|do,did,done|draw,drew,drawn|drink,drank,drunk|drive,drove,driven|eat,ate,eaten|fall,fell,fallen|feel,felt,felt|fight,fought,fought|find,found,found|fly,flew,flown|forget,forgot,forgotten|get,got,got|give,gave,given|go,went,gone|grow,grew,grown|have,had,had|hear,heard,heard|hide,hid,hidden|hit,hit,hit|hold,held,held|keep,kept,kept|know,knew,known|learn,learnt,learnt|leave,left,left|lend,lent,lent|lose,lost,lost|make,made,made|meet,met,met|pay,paid,paid|put,put,put|read,read,read|ride,rode,ridden|ring,rang,rung|run,ran,run|say,said,said|see,saw,seen|sell,sold,sold|send,sent,sent|sing,sang,sung|sit,sat,sat|sleep,slept,slept|speak,spoke,spoken|spend,spent,spent|stand,stood,stood|steal,stole,stolen|swim,swam,swum|take,took,taken|teach,taught,taught|tell,told,told|think,thought,thought|throw,threw,thrown|understand,understood,understood|wake,woke,woken|wear,wore,worn|win,won,won|write,wrote,written'.split('|').map(x=>x.split(','));
+const PHRASES=['Good morning, everyone!','Open your books, please.','Close your books.','Listen carefully.','Repeat after me.','Can you say that again, please?','How do you spell it?','What does this word mean?','Work in pairs.','Work in groups of four.','Raise your hand.','May I go to the toilet?','I don\'t understand.','Can you help me, please?','Who wants to answer?','Well done!','Good job!','Time is up.','Do your homework for Monday.','Have a nice weekend!'];
+const TALK=['What is your favourite season and why?','If you could travel anywhere, where would you go?','What did you do yesterday evening?','Describe your bedroom.','Which superpower would you choose?','What is your favourite food?','Do you prefer cats or dogs? Why?','What will you do next weekend?','Who do you admire and why?','What was your best holiday?','What job would you like to do?','Describe your perfect day.','What kind of music do you like?','If you had a million pounds, what would you buy?','What can you cook?','What makes you happy?','Tell me about your best friend.','What did you use to like when you were little?','Would you like to live in another country?','What is the last film you watched?','How do you get to school?','What is your favourite sport?','If you were a teacher, what would you change?','What animal would you like to be?','Describe the weather today.','What are you good at?','What would you take to a desert island?','Have you ever been abroad?','What time do you usually get up?','What is something new you learnt this week?'];
+const STORY=['🐶','🏰','🚀','🌧️','🎂','🕵️','🐉','🚲','🏝️','📦','🔑','🌙','🎸','🍕','🦁','⏰','🎁','🚂','👻','💎','🌋','🤖','🧙','⚽','🐳','📱','🎈','🗺️'];
+const WORDS=[['brilliant','very good or very clever'],['curious','wanting to know more'],['journey','a trip from one place to another'],['generous','happy to give and share'],['whisper','to speak very quietly'],['ancient','very, very old'],['borrow','to use something and give it back'],['crowded','full of people'],['delicious','tasting very good'],['enormous','extremely big'],['friendly','kind and nice to people'],['improve','to get better'],['lonely','sad because you are alone'],['proud','very pleased about something you did']];
+function englishView(){
+  const w=WORDS[Math.floor(Date.now()/864e5)%WORDS.length];
+  app.innerHTML=`<div class="wrap"><h2 class="sec">🇬🇧 English corner</h2><div class="tgrid">
+  <div class="tool"><h3>🌟 Word of the day</h3><div class="tdisp" style="font-size:40px">${w[0]}</div><div class="hint">${w[1]}</div><button class="btn" data-say="${w[0]}. ${w[1]}">🔊 Listen</button></div>
+  <div class="tool"><h3>🗣 Text reader</h3><textarea id="rtxt" placeholder="Type any English text here…">The quick brown fox jumps over the lazy dog.</textarea><label>Speed <input type="range" id="rsp" min="0.5" max="1.3" step="0.1" value="0.9"></label><div class="tools"><button class="btn" id="rgo">▶ Read</button><button class="btn ghost" id="rstop">⏹ Stop</button></div></div>
+  <div class="tool"><h3>💬 Speaking question</h3><div class="hint" id="tq" style="font-size:24px;min-height:70px">Press the button!</div><button class="btn" id="tqgo">🎲 New question</button></div>
+  <div class="tool"><h3>📖 Story dice</h3><div class="tdisp" id="sd">🐶 🏰 🚀</div><p class="help">Tell a story using all the pictures.</p><button class="btn" id="sdgo">🎲 Roll</button></div>
+  <div class="tool"><h3>🔤 Alphabet</h3><div class="abc">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<button data-say="${l}">${l}</button>`).join('')}</div></div>
+  <div class="tool"><h3>🏫 Classroom English</h3><div class="plist">${PHRASES.map(p=>`<button data-say="${esc(p)}">🔊 ${esc(p)}</button>`).join('')}</div></div>
+  </div><h2 class="sec">📋 Irregular verbs (${VERBS.length})</h2><div class="filters"><input id="vq" placeholder="🔍 Search a verb…"></div><table class="rtab"><thead><tr><th>Base form</th><th>Past simple</th><th>Past participle</th><th></th></tr></thead><tbody id="vb"></tbody></table></div>`;
+  const rd=()=>{const q=norm($('#vq').value);$('#vb').innerHTML=VERBS.filter(v=>!q||v.some(x=>norm(x).includes(q))).map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td><button class="btn ghost sm" data-say="${v.join(', ')}">🔊</button></td></tr>`).join('')};
+  rd();$('#vq').oninput=rd;
+  app.onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)};
+  $('#rgo').onclick=()=>{if(!('speechSynthesis' in window))return toast('Speech is not available');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#rtxt').value);u.lang='en-GB';const v=speechSynthesis.getVoices().find(v=>v.name===SET.voice);if(v)u.voice=v;u.rate=+$('#rsp').value;speechSynthesis.speak(u)};
+  $('#rstop').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
+  $('#tqgo').onclick=()=>{const q=TALK[Math.random()*TALK.length|0];$('#tq').textContent=q;speak(q)};
+  $('#sdgo').onclick=()=>{$('#sd').textContent=shuf(STORY).slice(0,3).join(' ')};
+}
+
+/* ============ v3: many more ready-made activities ============ */
+const W=(t,l,y,s)=>PACKS.push({t,l,y,r:pr(s)});
+const Q=(t,l,y,r)=>PACKS.push({t,l,y,r});
+const S=(t,l,y,s)=>PACKS.push({t,l,y,r:s.split('|').map(x=>[x])});
+W('Numbers 1 to 20','A1','match','one=1|two=2|three=3|seven=7|eight=8|eleven=11|twelve=12|thirteen=13|fifteen=15|eighteen=18|twenty=20');
+W('Fruit memory','A1','memory','apple=🍎|banana=🍌|strawberry=🍓|grapes=🍇|lemon=🍋|cherry=🍒|peach=🍑|pineapple=🍍|watermelon=🍉|pear=🍐');
+W('Animal balloons','A1','balloons','dog=🐶|cat=🐱|lion=🦁|frog=🐸|pig=🐷|cow=🐮|mouse=🐭|bear=🐻|fox=🦊|penguin=🐧');
+W('Vehicles','A1','memory','car=🚗|bus=🚌|train=🚆|plane=✈️|boat=⛵|bike=🚲|taxi=🚕|helicopter=🚁');
+W('Weather','A1','match','sunny=☀️|rainy=🌧️|cloudy=☁️|snowy=❄️|windy=💨|stormy=⛈️|foggy=🌫️|rainbow=🌈');
+W('Feelings','A1','flash','happy=😀|sad=😢|angry=😠|tired=😴|scared=😨|surprised=😮|bored=🥱|sick=🤒');
+W('Food hangman','A1','hangman','bread=you toast it|cheese=made from milk|chicken=a bird we eat|sandwich=two slices with filling|tomato=red and round|potato=used to make chips|chocolate=sweet and brown|breakfast=the first meal of the day');
+W('Parts of the body','A1','anagram','head=on top of you|hand=it has five fingers|foot=you stand on it|nose=you smell with it|mouth=you eat with it|shoulder=between neck and arm|knee=the middle of your leg|stomach=food goes there');
+W('House and rooms','A1','crossword','kitchen=you cook here|bedroom=you sleep here|bathroom=you have a shower here|garden=flowers grow here|garage=the car stays here|stairs=you climb them|window=you look through it|sofa=you sit on it in the living room');
+W('School subjects','A1','wordsearch','maths=numbers|history=the past|geography=countries and maps|science=experiments|music=songs|art=drawing|english=this language|sport=running and games');
+W('Toys and hobbies','A1','openbox','reading=enjoying books|swimming=moving in water|drawing=making pictures|dancing=moving to music|cooking=making food|fishing=catching fish|cycling=riding a bike|gardening=growing plants');
+Q('My daily routine','A1','unjumble',[['I wake up at seven o\'clock.'],['I brush my teeth after breakfast.'],['We have lunch at school.'],['He goes to bed at nine.'],['She walks her dog every evening.']]);
+Q('To be: am, is, are','A1','quiz',[['I ___ eleven years old.','am','is','are','be'],['They ___ in the garden.','are','is','am','be'],['My dog ___ very small.','is','are','am','be'],['___ you hungry?','Are','Is','Am','Be'],['We ___ not at home.','are','is','am','be']]);
+Q('Have got / has got','A1','cloze',[['I *have got* a new bike.'],['She *has got* two cats.'],['We *have got* English today.'],['He *has got* blue eyes.'],['My parents *have got* a small car.']]);
+Q('A or an?','A1','groups',[['a','banana, dog, house, pencil, car'],['an','apple, egg, orange, umbrella, elephant']]);
+Q('True or false – animals','A1','truefalse',[['A fish can swim.','T'],['A cow can fly.','F'],['Penguins live in cold places.','T'],['A spider has six legs.','F'],['Elephants are very big.','T'],['Snakes have got four legs.','F']]);
+Q('Speaking: about me','A1','wheel',[['What is your name?',''],['How old are you?',''],['Where do you live?',''],['What is your favourite colour?',''],['Have you got a pet?',''],['What do you like eating?',''],['What can you do?',''],['Who is in your family?','']]);
+W('Jobs match','A2','match','firefighter=puts out fires|vet=looks after animals|chef=cooks in a restaurant|dentist=takes care of teeth|author=writes books|plumber=repairs water pipes|astronaut=travels into space|journalist=writes the news');
+W('Places in town','A2','memory','bank=🏦|hospital=🏥|school=🏫|hotel=🏨|church=⛪|stadium=🏟️|post office=🏤|shop=🏪|castle=🏰');
+W('Sports','A2','anagram','football=eleven players in a team|tennis=you use a racket|basketball=you throw a ball in a hoop|swimming=a sport in a pool|skiing=a sport on snow|boxing=a sport with gloves|cycling=a sport on two wheels|athletics=running and jumping');
+W('Shopping words','A2','crossword','price=how much it costs|cheap=not expensive|receipt=paper after you pay|customer=a person who buys|cashier=takes your money|discount=a lower price|market=stalls outside|change=money you get back');
+W('Holiday vocabulary','A2','hangman','passport=you show it at the airport|luggage=your bags|beach=sand and sea|ticket=you need it to travel|hotel=you sleep there|souvenir=a memory to take home|tourist=a visitor|suitcase=clothes go inside');
+Q('Comparatives and superlatives','A2','quiz',[['A lion is ___ than a cat.','bigger','biger','more big','biggest'],['This is the ___ day of my life.','best','goodest','better','most good'],['Maths is ___ than art for me.','more difficult','difficulter','most difficult','difficult'],['Winter is ___ than spring.','colder','more cold','coldest','cold'],['Who is the ___ in your class?','tallest','taller','most tall','tall']]);
+Q('Past simple: regular verbs','A2','cloze',[['We *played* football yesterday.'],['She *watched* a film last night.'],['I *visited* my grandma on Sunday.'],['They *stopped* at the red light.'],['He *studied* for the test.']]);
+Q('Much or many?','A2','groups',[['How much','water, money, sugar, time, homework'],['How many','books, students, apples, chairs, days']]);
+Q('Going to – future','A2','unjumble',[['I am going to see my friends tonight.'],['She is going to study medicine.'],['Are you going to play tennis?'],['We are not going to watch TV.'],['It is going to rain soon.']]);
+Q('Adverbs of frequency','A2','unjumble',[['I always brush my teeth.'],['He never eats fish.'],['We sometimes go to the cinema.'],['She is usually on time.'],['They often play in the park.']]);
+W('Spelling challenge','A2','dictation','Wednesday=a day of the week|February=a month|chocolate=sweet food|interesting=not boring|favourite=the one you like most|together=with each other|knife=you cut with it|island=land with water around it');
+Q('British or American?','A2','match',[['flat','apartment'],['lift','elevator'],['biscuit','cookie'],['lorry','truck'],['autumn','fall'],['holiday','vacation'],['chips','fries'],['pavement','sidewalk']]);
+Q('London quiz','A2','gameshow',[['Which river runs through London?','The Thames','The Seine','The Nile','The Severn'],['What is the name of the famous clock tower bell?','Big Ben','Old Tom','Little John','Great Paul'],['Where does the King live in London?','Buckingham Palace','The White House','Windsor Station','Tower Bridge'],['What colour are many London buses?','Red','Blue','Green','Yellow'],['What is the London underground called?','The Tube','The Metro','The Subway','The Line']]);
+W('Irregular verbs – memory','A2','memory','swim=swam|fly=flew|catch=caught|teach=taught|bring=brought|leave=left|sleep=slept|wear=wore|run=ran|sing=sang');
+Q('Modal verbs','B1','quiz',[['You ___ wear a helmet. It is the law.','must','might','could','would'],['___ I open the window, please?','Can','Must','Should','Will'],['You look tired. You ___ go to bed.','should','mustn\'t','can\'t','would'],['It is not certain, but it ___ rain.','might','must','shall','has to'],['You ___ smoke here. It is forbidden.','mustn\'t','don\'t have to','might not','needn\'t']]);
+Q('Present perfect or past simple?','B1','cloze',[['I *have never been* to Japan.'],['She *went* to Spain in 2024.'],['We *have lived* here since 2020.'],['He *finished* his homework an hour ago.'],['*Have* you ever *eaten* sushi?']]);
+W('Phrasal verbs – part 2','B1','match','put off=postpone|carry on=continue|pick up=collect|set off=start a journey|work out=find the answer|break down=stop working|grow up=become an adult|come across=find by chance');
+W('Personality adjectives','B1','flash','shy=nervous with new people|outgoing=loves meeting people|reliable=you can trust them to do things|stubborn=does not change their mind|cheerful=always happy|lazy=does not like working|ambitious=wants to succeed|patient=can wait calmly');
+W('Environment','B1','crossword','pollution=dirty air or water|recycle=use materials again|forest=many trees|energy=power for machines|climate=usual weather of a place|plastic=it stays in the sea for years|solar=power from the sun|wildlife=animals in nature');
+Q('Conditionals','B1','quiz',[['If it rains, we ___ at home.','will stay','would stay','stayed','stay would'],['If I ___ rich, I would travel.','were','am','will be','would be'],['If you heat ice, it ___.','melts','would melt','melted','melting'],['I would help you if I ___ time.','had','have','will have','would have']]);
+Q('Linking words','B1','groups',[['Adding','also, moreover, in addition, furthermore'],['Contrasting','however, although, whereas, despite'],['Result','so, therefore, as a result, consequently']]);
+Q('Debate topics','B1','wheel',[['Should school start later?',''],['Are phones good or bad in class?',''],['Is it better to live in a city?',''],['Should homework be banned?',''],['Are video games useful?',''],['Should everyone learn to cook?','']]);
+W('Idioms','B2','match','a piece of cake=very easy|under the weather=feeling ill|break the ice=start a conversation|once in a blue moon=very rarely|hit the books=study hard|spill the beans=reveal a secret|cost an arm and a leg=be very expensive|let the cat out of the bag=tell a secret by mistake');
+Q('Passive voice','B2','cloze',[['This bridge *was built* in 1890.'],['English *is spoken* in many countries.'],['The results *will be announced* tomorrow.'],['The window *has been broken*.'],['Dinner *is being prepared* now.']]);
+Q('Reported speech','B2','quiz',[['"I am tired," she said. → She said she ___ tired.','was','is','will be','has'],['"I will call," he said. → He said he ___ call.','would','will','can','shall'],['"We saw it," they said. → They said they ___ it.','had seen','have seen','see','are seeing'],['"Where do you live?" → He asked where I ___.','lived','do live','did I live','live did']]);
+W('Advanced vocabulary','B2','openbox','reluctant=not willing|thorough=very careful and complete|overwhelming=too much to deal with|sustainable=able to continue without harm|acknowledge=accept that something is true|inevitable=certain to happen|versatile=useful in many ways|meticulous=paying great attention to detail');
 /* ============ Print ============ */
 function printView(a){
   const R=a.rows.filter(r=>r[0]),t=a.type;let body='',key='';
@@ -1007,7 +1241,7 @@ function printView(a){
 
 function profStats(u){const g=k=>{try{return JSON.parse(localStorage.getItem('cp_'+u.id+'_'+k)||'[]')}catch(e){return[]}};return{a:g('classplay').length,c:g('classplay_cls').length,r:g('classplay_res').length}}
 function ownerPanel(){
-  return `<div class="setrow"><h3>👑 Owner panel</h3><p class="help">Profiles on this device. Each access key opens its own separate space with its own activities, classes and results.</p><table class="rtab"><thead><tr><th>Profile</th><th>Role</th><th>Activities</th><th>Classes</th><th>Results</th><th></th></tr></thead><tbody>${USERS.map(u=>{const s=profStats(u);return`<tr><td><b>${esc(u.name)}</b></td><td>${u.role}</td><td>${s.a}</td><td>${s.c}</td><td>${s.r}</td><td><button class="btn ghost sm" data-exp="${u.id}">⬇ Export</button> <button class="btn ghost sm" data-wipe="${u.id}">🗑 Reset</button></td></tr>`}).join('')}</tbody></table></div>`;
+  return `<div class="setrow"><h3>Profiles</h3><p class="help">Profiles on this device. Each access key opens its own separate space with its own activities, classes and results.</p><table class="rtab"><thead><tr><th>Profile</th><th>Role</th><th>Activities</th><th>Classes</th><th>Results</th><th></th></tr></thead><tbody>${USERS.map(u=>{const s=profStats(u);return`<tr><td><b>${esc(u.name)}</b></td><td>${u.role}</td><td>${s.a}</td><td>${s.c}</td><td>${s.r}</td><td><button class="btn ghost sm" data-exp="${u.id}">⬇ Export</button> <button class="btn ghost sm" data-wipe="${u.id}">🗑 Reset</button></td></tr>`}).join('')}</tbody></table></div>`;
 }
 /* ============ Access keys ============ */
 const h53=(s,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
@@ -1019,17 +1253,17 @@ function logout(){sess.set('classplay_user','');location.hash='#/';location.relo
 function gate(){
   const g=document.createElement('div');
   g.style.cssText='position:fixed;inset:0;z-index:1000;background:linear-gradient(135deg,#1e88e5,#7e57c2);display:grid;place-items:center;padding:20px;font-family:inherit';
-  g.innerHTML=`<form style="background:#fff;border-radius:20px;padding:34px 30px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px #0005"><div style="font-size:46px">🔑</div><h1 style="margin:6px 0 4px;font-size:26px"><span style="color:#1e88e5">Class</span><span style="color:#fb8c00">Play</span></h1><p style="color:#6b7280;margin:0 0 18px">Enter your access key to continue</p><input id="kin" autocomplete="off" spellcheck="false" placeholder="Your access key" maxlength="30" style="width:100%;font:800 26px ui-monospace,Consolas,monospace;letter-spacing:3px;text-align:center;text-transform:uppercase;padding:12px;border:3px solid #d1d5db;border-radius:12px"><div id="kerr" style="color:#c62828;font-weight:600;min-height:24px;margin:8px 0"></div><button class="btn big" style="width:100%">Enter</button></form>`;
+  g.innerHTML=`<form style="background:#fff;border-radius:20px;padding:34px 30px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px #0005"><div style="font-size:46px">🔑</div><h1 style="margin:6px 0 4px;font-size:26px"><span style="color:#1e88e5">Class</span><span style="color:#fb8c00">Play</span></h1><p style="color:#6b7280;margin:0 0 6px">Enter your access key to continue</p><p style="color:#9ca3af;margin:0 0 14px;font-size:12px">Sign-ins (profile, date, time and device type) are recorded and visible to the site owner.</p><input id="kin" autocomplete="off" spellcheck="false" placeholder="Your access key" maxlength="30" style="width:100%;font:800 26px ui-monospace,Consolas,monospace;letter-spacing:3px;text-align:center;text-transform:uppercase;padding:12px;border:3px solid #d1d5db;border-radius:12px"><div id="kerr" style="color:#c62828;font-weight:600;min-height:24px;margin:8px 0"></div><button class="btn big" style="width:100%">Enter</button></form>`;
   document.body.appendChild(g);
   const inp=$('#kin',g);inp.focus();
   $('form',g).onsubmit=e=>{e.preventDefault();
-    const usr=findUser(inp.value);if(usr){sess.set('classplay_user',usr.id);location.hash='#/';location.reload()}
-    else{$('#kerr',g).textContent='Incorrect key';inp.style.borderColor='#e53935';sndKo()}};
+    const usr=findUser(inp.value);if(usr){logEvent(usr,true);sess.set('classplay_user',usr.id);location.hash='#/';location.reload()}
+    else{logEvent(null,false);$('#kerr',g).textContent='Incorrect key';inp.style.borderColor='#e53935';sndKo()}};
 }
 if(CUSER){
   if(!SET.teacher){SET.teacher=CUSER.name;saveS()}
   const w=$('#who');w.textContent=(CUSER.role==='owner'?'👑 ':'👤 ')+CUSER.name+(CUSER.role==='owner'?' · Owner':'');if(CUSER.role==='owner')w.classList.add('owner');
-  route();
+  applyLook();route();
 }else gate();
 </script>
 </body>
